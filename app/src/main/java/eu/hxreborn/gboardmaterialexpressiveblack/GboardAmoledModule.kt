@@ -37,12 +37,7 @@ class GboardAmoledModule : XposedModule() {
                 return
             }
 
-        runCatching {
-            TypedArrayColorHook.hook(method)
-        }.onSuccess {
-            log(Log.INFO, TAG, "hooked typed-array-color pkg=$TARGET_PACKAGE")
-        }.onFailure {
-            log(Log.ERROR, TAG, "hook typed-array-color failed pkg=$TARGET_PACKAGE", it)
-        }
+        TypedArrayColorHook.hook(method)
+        log(Log.INFO, TAG, "hooked typed-array-color pkg=$TARGET_PACKAGE")
     }
 }
